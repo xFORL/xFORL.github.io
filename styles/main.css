@@ -1369,10 +1369,6 @@
     scrollbar-color: #555 #1b1b1b;
   }
 
-  .work-figure img {
-    filter: grayscale(1) contrast(1.08);
-  }
-
   .hero-visual img {
     aspect-ratio: 3 / 4;
     object-fit: cover;
@@ -1448,14 +1444,13 @@
   }
 
   .work-figure {
-    border-block-end: 1px solid var(--border-strong);
-    background-color: #222;
-    background-image: radial-gradient(#777 0.7px, transparent 0.8px);
-    background-size: 8px 8px;
+    border: 1px solid #39343f;
+    background-color: #141317;
   }
 
   .work-figure img {
-    mix-blend-mode: screen;
+    filter: none;
+    mix-blend-mode: normal;
   }
 
   .work-index,
