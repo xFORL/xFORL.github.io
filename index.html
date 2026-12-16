@@ -109,10 +109,10 @@
           <figure class="hero-visual">
             <div class="visual-frame">
               <img
-                src="assets/profile-photo.jpg"
+                src="assets/profile-photo.jpg?v=2"
                 alt="Байрамгулов Данил Валерьевич"
-                width="1920"
-                height="2560"
+                width="949"
+                height="1280"
                 fetchpriority="high"
               >
             </div>
@@ -374,32 +374,26 @@
                     <span class="code-window-path">src/EVC/Services/AggregationService.cs</span>
                     <span class="code-window-lang">C# · .NET</span>
                   </div>
-                  <pre class="code-window-pre"><code><span class="tok-kw">if</span> (!<span class="tok-ty">string</span>.IsNullOrWhiteSpace(prompt))
+                  <pre class="code-window-pre"><code><span class="tok-kw">using</span> System.Text;
+<span class="tok-kw">using</span> Spectre.Console;
+<span class="tok-kw">using</span> EVC.Models;
+<span class="tok-kw">using</span> Microsoft.ML.Tokenizers;
+
+<span class="tok-kw">namespace</span> EVC.Services;
+
+<span class="tok-com">/// &lt;summary&gt;</span>
+<span class="tok-com">/// Основная логика сборки контекста исходного кода.</span>
+<span class="tok-com">/// &lt;/summary&gt;</span>
+<span class="tok-kw">public class</span> <span class="tok-ty">AggregationService</span>
 {
-    <span class="tok-ty">string</span> formattedPrompt = FormatPrompt(prompt, format);
-    <span class="tok-kw">int</span> promptTokens = _tokenizer.CountTokens(formattedPrompt);
+    <span class="tok-kw">private readonly</span> <span class="tok-ty">AppConfig</span> _config;
+    <span class="tok-kw">private readonly</span> <span class="tok-ty">FileFilterService</span> _filter;
+    <span class="tok-kw">private readonly</span> <span class="tok-ty">TreeGeneratorService</span> _tree;
+    <span class="tok-kw">private static readonly</span> <span class="tok-ty">Tokenizer</span> _tokenizer =
+        <span class="tok-ty">TiktokenTokenizer</span>.CreateForModel(<span class="tok-str">"gpt-4o"</span>);
 
-    context.EnsureChunkCapacity(promptTokens);
-    context.Writer.Write(formattedPrompt);
-
-    context.CurrentPartTokens += promptTokens;
-    context.TotalTokens += promptTokens;
-}
-
-<span class="tok-kw">if</span> (!noTree)
-{
-    ctx.Status(<span class="tok-str">"Генерация структуры проекта..."</span>);
-    <span class="tok-kw">var</span> treeLines = _tree.Generate(currentDir, userIgnores, baseFilename, noTests);
-    <span class="tok-ty">string</span> rawTree = rootName + <span class="tok-str">"/\n"</span> + <span class="tok-ty">string</span>.Join(<span class="tok-str">"\n"</span>, treeLines);
-    <span class="tok-ty">string</span> treeFormatted = FormatTree(rawTree, format);
-    <span class="tok-kw">int</span> treeTokens = _tokenizer.CountTokens(treeFormatted);
-
-    context.EnsureChunkCapacity(treeTokens);
-    context.Writer.Write(treeFormatted);
-}
-
-WalkDirectory(currentDir, currentDir, baseFilename, userIgnores,
-              format, splitLimit, minify, noTests, grepPattern, context);</code></pre>
+    <span class="tok-kw">private const long</span> MaxFileSizeBytes = <span class="tok-num">1_048_576</span>; <span class="tok-com">// 1 MB</span>
+}</code></pre>
                 </figure>
                 <div class="work-meta">
                   <div class="work-topline">
