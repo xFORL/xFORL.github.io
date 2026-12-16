@@ -328,7 +328,7 @@
             </div>
 
             <div class="carousel-track" tabindex="0" role="group" aria-label="Лента примеров работ">
-              <article class="surface-card work-slide" role="group" aria-roledescription="slide" aria-label="1 из 5" data-marker-name="Пример 1: Сборка ПК">
+              <article class="surface-card work-slide" role="group" aria-roledescription="slide" aria-label="1 из 4" data-marker-name="Пример 1: Сборка ПК">
                 <figure class="work-figure">
                   <img
                     src="assets/work-1.jpg?v=2"
@@ -340,7 +340,7 @@
                 </figure>
                 <div class="work-meta">
                   <div class="work-topline">
-                    <span class="work-index">01 / 05</span>
+                    <span class="work-index">01 / 04</span>
                     <span class="work-tag">Комплектующие ПК</span>
                   </div>
                   <h3>Сборка и кабель-менеджмент</h3>
@@ -348,7 +348,7 @@
                 </div>
               </article>
 
-              <article class="surface-card work-slide" role="group" aria-roledescription="slide" aria-label="2 из 5" data-marker-name="Пример 2: Умный дом и электроника">
+              <article class="surface-card work-slide" role="group" aria-roledescription="slide" aria-label="2 из 4" data-marker-name="Пример 2: Умный дом и электроника">
                 <figure class="work-figure">
                   <img
                     src="assets/work-2.jpg"
@@ -360,7 +360,7 @@
                 </figure>
                 <div class="work-meta">
                   <div class="work-topline">
-                    <span class="work-index">02 / 05</span>
+                    <span class="work-index">02 / 04</span>
                     <span class="work-tag">Робототехника и IoT</span>
                   </div>
                   <h3>Умный дом на ESP32 и Arduino</h3>
@@ -368,7 +368,7 @@
                 </div>
               </article>
 
-              <article class="surface-card work-slide" role="group" aria-roledescription="slide" aria-label="3 из 5" data-marker-name="Пример 3: EzVibeCode (C# CLI)">
+              <article class="surface-card work-slide" role="group" aria-roledescription="slide" aria-label="3 из 4" data-marker-name="Пример 3: EzVibeCode (C# CLI)">
                 <figure class="work-figure work-code-figure">
                   <div class="code-window-bar" aria-hidden="true">
                     <span class="code-window-path">src/EVC/Services/AggregationService.cs</span>
@@ -397,7 +397,7 @@
                 </figure>
                 <div class="work-meta">
                   <div class="work-topline">
-                    <span class="work-index">03 / 05</span>
+                    <span class="work-index">03 / 04</span>
                     <span class="work-tag">Программирование</span>
                   </div>
                   <h3>EzVibeCode (EVC): CLI на C#</h3>
@@ -406,37 +406,7 @@
                 </div>
               </article>
 
-              <article class="surface-card work-slide" role="group" aria-roledescription="slide" aria-label="4 из 5" data-marker-name="Пример 4: Linux и VPS">
-                <figure class="work-figure work-code-figure">
-                  <div class="code-window-bar" aria-hidden="true">
-                    <span class="code-window-path">forl@vps-node:~/infra</span>
-                    <span class="code-window-lang">Linux · VPS</span>
-                  </div>
-                  <pre class="code-window-pre"><code><span class="tok-com"># Настройка VPS, фаервола и базовых служб</span>
-<span class="tok-kw">ssh</span> forl@vps-node -p <span class="tok-num">2222</span>
-<span class="tok-kw">sudo</span> ufw allow <span class="tok-num">2222</span>,<span class="tok-num">80</span>,<span class="tok-num">443</span>/tcp &amp;&amp; <span class="tok-kw">sudo</span> ufw enable
-<span class="tok-kw">sudo</span> systemctl enable --now docker nginx
-
-<span class="tok-com"># Деплой контейнеров и настройка HTTPS</span>
-<span class="tok-kw">docker</span> compose -f compose.yml up -d --build
-<span class="tok-kw">sudo</span> certbot --nginx -d node.xforl.dev
-<span class="tok-kw">sudo</span> systemctl status evc-mcp --no-pager
-
-<span class="tok-com"># Диагностика портов и логов</span>
-<span class="tok-kw">ss</span> -tulpn | grep -E <span class="tok-str">":80|:443|:8123"</span>
-<span class="tok-kw">journalctl</span> -u evc-mcp -n <span class="tok-num">30</span> --no-pager</code></pre>
-                </figure>
-                <div class="work-meta">
-                  <div class="work-topline">
-                    <span class="work-index">04 / 05</span>
-                    <span class="work-tag">Linux и VPS</span>
-                  </div>
-                  <h3>Администрирование Linux и VPS</h3>
-                  <p>Работа с Linux на десктопе и серверах: настройка SSH и фаервола UFW, деплой в Docker, systemd-сервисы, обратный прокси на Nginx и SSL-сертификаты.</p>
-                </div>
-              </article>
-
-              <article class="surface-card work-slide" role="group" aria-roledescription="slide" aria-label="5 из 5" data-marker-name="Пример 5: Диагностика и ремонт">
+              <article class="surface-card work-slide" role="group" aria-roledescription="slide" aria-label="4 из 4" data-marker-name="Пример 4: Диагностика и ремонт">
                 <figure class="work-figure">
                   <img
                     src="assets/work-4.jpg"
@@ -448,7 +418,7 @@
                 </figure>
                 <div class="work-meta">
                   <div class="work-topline">
-                    <span class="work-index">05 / 05</span>
+                    <span class="work-index">04 / 04</span>
                     <span class="work-tag">Диагностика</span>
                   </div>
                   <h3>Диагностика и ремонт плат</h3>
