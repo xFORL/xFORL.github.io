@@ -1779,6 +1779,94 @@
     min-block-size: 2.25rem;
   }
 
+  .work-code-figure {
+    aspect-ratio: 16 / 10;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    background-color: #121116;
+  }
+
+  .code-window-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 0.9rem;
+    border-block-end: 1px solid #2c2734;
+    background-color: #1d1a24;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .code-window-path {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .code-window-lang {
+    flex-shrink: 0;
+    color: var(--accent-primary);
+    font-weight: 700;
+  }
+
+  .code-window-pre {
+    margin: 0;
+    padding: 0.8rem 0.95rem;
+    overflow: auto;
+    overscroll-behavior-x: contain;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: clamp(0.66rem, 0.45rem + 0.34vw, 0.78rem);
+    line-height: 1.48;
+    color: #e6e3ee;
+    text-align: start;
+  }
+
+  .code-window-pre .tok-kw {
+    color: #b49aff;
+  }
+
+  .code-window-pre .tok-ty {
+    color: #7dd3fc;
+  }
+
+  .code-window-pre .tok-str {
+    color: #86efac;
+  }
+
+  .code-window-pre .tok-num {
+    color: #fdba74;
+  }
+
+  .code-window-pre .tok-com {
+    color: #7b7786;
+    font-style: italic;
+  }
+
+  .work-repo-link {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 0.35rem;
+    margin-block-start: 0.35rem;
+    padding: 0.45rem 0.8rem;
+    border: 1px solid #39343f;
+    border-radius: var(--radius-sm);
+    background-color: #211d29;
+    color: var(--accent-primary);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+
+  .work-repo-link:hover {
+    border-color: var(--accent-primary);
+    background-color: #2a2434;
+  }
+
   .contact-arrow {
     margin-inline-start: auto;
     flex-shrink: 0;
