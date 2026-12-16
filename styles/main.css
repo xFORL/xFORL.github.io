@@ -1726,6 +1726,59 @@
     gap: 0.4rem 0.9rem;
   }
 
+  .carousel-stage {
+    position: relative;
+    container-type: inline-size;
+  }
+
+  .carousel-controls {
+    position: absolute;
+    inset-inline: clamp(0.4rem, 1.2vw, 0.85rem);
+    inset-block-start: calc(1rem + (100cqi - 2rem) * 0.3125);
+    transform: translateY(-50%);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+
+    @media (min-width: 56rem) {
+      inset-block-start: 50%;
+    }
+  }
+
+  .carousel-btn {
+    pointer-events: auto;
+    inline-size: 2.85rem;
+    block-size: 2.85rem;
+    border-radius: 50%;
+    border: 1px solid rgb(180 154 255 / 36%);
+    background-color: rgb(25 24 27 / 78%);
+    color: var(--text-primary);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 6px 18px rgb(0 0 0 / 38%);
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+
+    &:hover:not(:disabled) {
+      border-color: var(--accent-primary);
+      background-color: rgb(42 36 52 / 92%);
+      color: var(--accent-primary);
+      transform: scale(1.05);
+    }
+  }
+
+  @media (min-width: 56rem) {
+    .work-slide {
+      padding-inline: clamp(3.6rem, 4.8vw, 4.75rem);
+      padding-block: clamp(1.25rem, 1.8vw, 1.75rem);
+    }
+  }
+
+  .carousel-marker {
+    min-inline-size: 2.25rem;
+    min-block-size: 2.25rem;
+  }
+
   .contact-arrow {
     margin-inline-start: auto;
     flex-shrink: 0;
@@ -2016,14 +2069,6 @@
       display: none;
     }
 
-    .works-head .section-title {
-      flex: 1 1 8rem;
-    }
-
-    .carousel-controls {
-      margin-inline-start: auto;
-    }
-
     .hero-layout {
       padding: 1rem;
     }
@@ -2078,10 +2123,12 @@
     .hero-visual,
     .surface-card,
     .work-figure img,
+    .carousel-btn,
     .back-to-top {
       transition: none;
     }
 
+    .carousel-btn:hover:not(:disabled),
     .back-to-top:hover {
       transform: none;
     }

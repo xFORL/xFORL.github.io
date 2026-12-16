@@ -140,9 +140,10 @@ if (carousel) {
     let activeIndex = 0;
     let lastSettledIndex = 0;
     let pendingTarget = null;
+    let pendingTargetLeft = null;
+    let pendingScrollAt = 0;
     let queuedDirection = 0;
     let pendingFromMarker = false;
-    let ignoredScrollStart = null;
     let rafId = 0;
 
     const markers = slides.map((slide, idx) => {
@@ -232,9 +233,20 @@ if (carousel) {
       }
     };
 
-    const scrollToSlide = (slide) => {
+    const scrollToSlide = (slide, disableSnapDuringTrip = false) => {
       const targetLeft = getCenteredScrollLeft(slide);
-      ignoredScrollStart = Math.abs(targetLeft - track.scrollLeft) > 2 ? track.scrollLeft : null;
+      pendingTargetLeft = targetLeft;
+      pendingScrollAt = performance.now();
+
+      if (disableSnapDuringTrip) {
+        track.style.scrollSnapType = "none";
+      }
+
+      if (Math.abs(targetLeft - track.scrollLeft) <= 2) {
+        requestAnimationFrame(() => handleSettle());
+        return;
+      }
+
       track.scrollTo({
         left: targetLeft,
         behavior: prefersReducedMotion() ? "auto" : "smooth",
@@ -258,25 +270,26 @@ if (carousel) {
       pendingTarget = targetDomIdx;
       pendingFromMarker = false;
       setActiveMarker(targetDomIdx);
-      scrollToSlide(nextSlide);
+      scrollToSlide(nextSlide, false);
     };
 
     const goToMarker = (targetDomIdx) => {
-      const currentDomIdx = pendingTarget ?? getNearestSlideIndex();
+      const anchorIdx = getNearestSlideIndex();
+      const currentDomIdx = pendingTarget ?? anchorIdx;
       if (targetDomIdx === currentDomIdx && pendingTarget === null) {
-        scrollToSlide(slides[targetDomIdx]);
+        scrollToSlide(slides[targetDomIdx], false);
         return;
       }
 
       if (canLoop) {
-        applyParkingWithCompensation(slides[getNearestSlideIndex()], null, false);
+        applyParkingWithCompensation(slides[anchorIdx], null, false);
       }
 
       pendingTarget = targetDomIdx;
       pendingFromMarker = true;
       queuedDirection = 0;
       setActiveMarker(targetDomIdx);
-      scrollToSlide(slides[targetDomIdx]);
+      scrollToSlide(slides[targetDomIdx], true);
     };
 
     const updateButtons = (idx) => {
@@ -299,32 +312,39 @@ if (carousel) {
     };
 
     const handleSettle = () => {
-      if (
-        ignoredScrollStart !== null &&
-        Math.abs(track.scrollLeft - ignoredScrollStart) <= 2 &&
-        pendingTarget !== null
-      ) {
-        return;
+      if (pendingTarget !== null && pendingTargetLeft !== null) {
+        const distToTarget = Math.abs(track.scrollLeft - pendingTargetLeft);
+        if (distToTarget > 12 && performance.now() - pendingScrollAt < 1500) {
+          return;
+        }
       }
-      ignoredScrollStart = null;
 
-      const idx = getNearestSlideIndex();
+      track.style.removeProperty("scroll-snap-type");
+
+      const settledIdx =
+        pendingTarget !== null &&
+        pendingTargetLeft !== null &&
+        Math.abs(track.scrollLeft - pendingTargetLeft) <= 20
+          ? pendingTarget
+          : getNearestSlideIndex();
+
       const replayDir = queuedDirection;
       queuedDirection = 0;
+      pendingTarget = null;
+      pendingTargetLeft = null;
+      pendingFromMarker = false;
 
       if (canLoop) {
-        applyParkingWithCompensation(slides[idx], idx, replayDir === 0);
+        applyParkingWithCompensation(slides[settledIdx], settledIdx, replayDir === 0);
       }
 
-      pendingTarget = null;
-      pendingFromMarker = false;
-      setActiveMarker(idx);
-      updateButtons(idx);
+      setActiveMarker(settledIdx);
+      updateButtons(settledIdx);
 
-      if (idx !== lastSettledIndex) {
-        lastSettledIndex = idx;
+      if (settledIdx !== lastSettledIndex) {
+        lastSettledIndex = settledIdx;
         if (statusEl) {
-          statusEl.textContent = `Слайд ${idx + 1} из ${slides.length}`;
+          statusEl.textContent = `Слайд ${settledIdx + 1} из ${slides.length}`;
         }
       }
 
@@ -335,6 +355,18 @@ if (carousel) {
 
     prevBtn?.addEventListener("click", () => stepByDirection(-1));
     nextBtn?.addEventListener("click", () => stepByDirection(1));
+
+    const cancelScriptedTrip = () => {
+      if (pendingTarget === null) return;
+      pendingTarget = null;
+      pendingTargetLeft = null;
+      pendingFromMarker = false;
+      queuedDirection = 0;
+      track.style.removeProperty("scroll-snap-type");
+    };
+
+    track.addEventListener("pointerdown", cancelScriptedTrip, { passive: true });
+    track.addEventListener("wheel", cancelScriptedTrip, { passive: true });
 
     track.addEventListener("scroll", () => {
       if (pendingTarget !== null || pendingFromMarker) return;
