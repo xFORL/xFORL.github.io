@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Персональный сайт-визитка: программирование, робототехника, работа с комплектующими ПК.">
+  <title>Байрамгулов Данил Валерьевич — Программирование, робототехника и ПК</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap">
+  <link rel="stylesheet" href="styles/main.css?v=23">
+  <script type="module" src="scripts/main.js?v=9"></script>
+</head>
+<body id="top">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <canvas class="ambient-bg" aria-hidden="true"></canvas>
+  <a class="skip-link visually-hidden" href="#hero">Перейти к основному содержанию</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="#top">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span>Байрамгулов Д. В.</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основная">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg class="menu-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+          <span>Меню</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#hero">Главное</a></li>
+          <li><a href="#about">О себе</a></li>
+          <li><a href="#skills">Навыки</a></li>
+          <li><a href="#works">Примеры работ</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Главное -->
+    <section id="hero" class="section-band hero-section" tabindex="-1" aria-labelledby="hero-heading">
+      <div class="container hero-layout">
+        <div class="hero-main">
+          <div class="hero-copy">
+            <h1 id="hero-heading" class="hero-title">Байрамгулов Данил Валерьевич</h1>
+            <p class="hero-aka">aka. <span>FORL Дэнчик</span></p>
+            <p class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>Программирование · Робототехника · Комплектующие ПК</span>
+            </p>
+            <p class="hero-lead">
+              Занимаюсь разработкой программного обеспечения, сборкой и программированием робототехнических систем, а также подбором, сборкой и обслуживанием настольных ПК.
+            </p>
+            <dl class="hero-meta-bar" aria-label="Ключевые параметры профиля">
+              <div class="meta-chip">
+                <dt>STACK</dt>
+                <dd>
+                  <ul class="meta-tags">
+                    <li>Py</li>
+                    <li>C#</li>
+                    <li>C++</li>
+                    <li>Java</li>
+                    <li>JS</li>
+                    <li>HTML\CSS</li>
+                  </ul>
+                </dd>
+              </div>
+              <div class="meta-chip">
+                <dt>HW</dt>
+                <dd>
+                  <ul class="meta-tags">
+                    <li>Arduino</li>
+                    <li>ESP32</li>
+                    <li>STM32</li>
+                    <li>Pi</li>
+                  </ul>
+                </dd>
+              </div>
+              <div class="meta-chip">
+                <dt>AI</dt>
+                <dd>
+                  <ul class="meta-tags">
+                    <li>ChatGPT</li>
+                    <li>Claude</li>
+                    <li>Gemini</li>
+                    <li>Qwen</li>
+                    <li>DeepSeek</li>
+                  </ul>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <figure class="hero-visual">
+            <div class="visual-frame">
+              <img
+                src="assets/profile-photo.jpg"
+                alt="Байрамгулов Данил Валерьевич"
+                width="1920"
+                height="2560"
+                fetchpriority="high"
+              >
+            </div>
+            <figcaption class="visual-caption">
+              <span>Фото профиля</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <dl class="hero-strip">
+          <div class="strip-item">
+            <dt><span class="strip-num" aria-hidden="true">01</span> Программирование</dt>
+            <dd>Делаю сайты, ботов, полезные утилиты и программы на Python, C#, C++, Java и JS.</dd>
+          </div>
+          <div class="strip-item">
+            <dt><span class="strip-num" aria-hidden="true">02</span> Робототехника</dt>
+            <dd>Собираю и прошиваю устройства на Arduino, ESP32, STM32 и Raspberry Pi, подключаю датчики.</dd>
+          </div>
+          <div class="strip-item">
+            <dt><span class="strip-num" aria-hidden="true">03</span> Комплектующие ПК</dt>
+            <dd>Подбираю железо под бюджет, собираю ПК с нуля, настраиваю BIOS, чищу, апгрейджу и ищу поломки.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 2. О себе -->
+    <section id="about" class="section-band content-section" tabindex="-1" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index" aria-hidden="true">01</span>
+          <h2 id="about-heading" class="section-title">О себе</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+        </div>
+
+        <div class="about-layout">
+          <aside class="surface-card profile-card" aria-label="Сводка профиля">
+            <div class="spec-banner" aria-hidden="true">
+              <span>ПРОФИЛЬ // 2026</span>
+              <span class="spec-status">ACTIVE</span>
+            </div>
+            <dl class="meta-list">
+              <div class="meta-row">
+                <dt>ФИО</dt>
+                <dd>Байрамгулов Данил Валерьевич</dd>
+              </div>
+              <div class="meta-row">
+                <dt>Город</dt>
+                <dd>Уфа</dd>
+              </div>
+              <div class="meta-row">
+                <dt>Направления</dt>
+                <dd>Программирование, робототехника, ПК</dd>
+              </div>
+              <div class="meta-row">
+                <dt>Формат работы</dt>
+                <dd>Вольный))</dd>
+              </div>
+            </dl>
+          </aside>
+
+          <div class="about-body">
+            <article class="surface-card prose-card">
+              <p class="prose-lead">
+                Сейчас собираю умный дом на ESP32 и Arduino. Всё работает на Home Assistant OS (HAOS) и управляется через локальную нейросеть.
+              </p>
+              <p>
+                Пишу на Python, C#, C++, Java, JS и верстаю на HTML/CSS. Делаю сайты, ботов, разные скрипты, прошивки и связываю код с реальным железом.
+              </p>
+              <p>
+                Собрал уже не один ПК с нуля: подбираю детали, настраиваю охлаждение и BIOS. Могу и починить сломанное железо, как-то даже оживил убитую отмайненную RX 580))
+              </p>
+              <p>
+                Нравятся проекты, где софт пересекается с железом: спаять схему с датчиками, поднять локальную нейронку, отладить прошивку или довести сборку до стабильной работы.
+              </p>
+            </article>
+
+            <div class="about-notes">
+              <div class="surface-card note-card">
+                <span class="note-badge" aria-hidden="true">A.</span>
+                <h3>Подход к задачам</h3>
+                <p>Не боюсь лезть в незнакомое железо или код: разбираюсь в сути, тестирую на реальном стенде и допиливаю, пока всё не заработает стабильно.</p>
+              </div>
+              <div class="surface-card note-card">
+                <span class="note-badge" aria-hidden="true">B.</span>
+                <h3>Что развиваю</h3>
+                <p>Довожу до ума умный дом на ESP32 + HAOS с локальной нейронкой, прокачиваю разработку на Python/C++/JS и экспериментирую с STM32 и Raspberry Pi.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Навыки -->
+    <section id="skills" class="section-band content-section" tabindex="-1" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index" aria-hidden="true">02</span>
+          <h2 id="skills-heading" class="section-title">Навыки</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+        </div>
+
+        <div class="skills-grid">
+          <article class="surface-card skill-card skill-card--code">
+            <div class="skill-head">
+              <div class="skill-title-wrap">
+                <span class="skill-code" aria-hidden="true">01 · CODE</span>
+                <h3>Программирование</h3>
+              </div>
+              <span class="skill-icon-box" aria-hidden="true">
+                <svg class="skill-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"/>
+                  <polyline points="8 6 2 12 8 18"/>
+                </svg>
+              </span>
+            </div>
+            <p class="skill-desc">
+              Написание чистого кода, базовая алгоритмика, вёрстка и работа с системой контроля версий.
+            </p>
+            <ul class="skill-list">
+              <li>Python / C++</li>
+              <li>HTML5, CSS3 и JavaScript</li>
+              <li>Работа с PostgreSQL и SQLite</li>
+              <li>Git и публикация на GitHub</li>
+              <li>Терминал Linux и Windows</li>
+            </ul>
+          </article>
+
+          <article class="surface-card skill-card skill-card--robotics">
+            <div class="skill-head">
+              <div class="skill-title-wrap">
+                <span class="skill-code" aria-hidden="true">02 · ROBOTICS</span>
+                <h3>Робототехника</h3>
+              </div>
+              <span class="skill-icon-box" aria-hidden="true">
+                <svg class="skill-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="7" y="7" width="10" height="10" rx="2"/>
+                  <path d="M9 2v3M15 2v3M9 19v3M15 19v3M19 9h3M19 15h3M2 9h3M2 15h3"/>
+                </svg>
+              </span>
+            </div>
+            <p class="skill-desc">
+              Сборка макетов, программирование контроллеров и отладка взаимодействия с периферией.
+            </p>
+            <ul class="skill-list">
+              <li>Arduino / ESP32</li>
+              <li>Подключение датчиков и сервоприводов</li>
+              <li>Макетные платы и базовая пайка</li>
+              <li>Чтение схем и распиновок</li>
+              <li>Отладка логики движения и управления</li>
+            </ul>
+          </article>
+
+          <article class="surface-card skill-card skill-card--hardware">
+            <div class="skill-head">
+              <div class="skill-title-wrap">
+                <span class="skill-code" aria-hidden="true">03 · HARDWARE</span>
+                <h3>Комплектующие ПК</h3>
+              </div>
+              <span class="skill-icon-box" aria-hidden="true">
+                <svg class="skill-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="2"/>
+                  <rect x="9" y="9" width="6" height="6"/>
+                  <line x1="9" y1="1" x2="9" y2="4"/>
+                  <line x1="15" y1="1" x2="15" y2="4"/>
+                  <line x1="9" y1="20" x2="9" y2="23"/>
+                  <line x1="15" y1="20" x2="15" y2="23"/>
+                  <line x1="20" y1="9" x2="23" y2="9"/>
+                  <line x1="20" y1="15" x2="23" y2="15"/>
+                  <line x1="1" y1="9" x2="4" y2="9"/>
+                  <line x1="1" y1="15" x2="4" y2="15"/>
+                </svg>
+              </span>
+            </div>
+            <p class="skill-desc">
+              Практика работы с десктопным железом: от подбора деталей до диагностики и обслуживания.
+            </p>
+            <ul class="skill-list">
+              <li>Подбор конфигураций и проверка совместимости</li>
+              <li>Сборка ПК и аккуратный кабель-менеджмент</li>
+              <li>Настройка BIOS / UEFI и профилей питания</li>
+              <li>Диагностика неисправностей и стресс-тесты</li>
+              <li>Апгрейд и обслуживание систем охлаждения</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Примеры работ (прокрутка фото) -->
+    <section id="works" class="section-band content-section" tabindex="-1" aria-labelledby="works-heading">
+      <div class="container">
+        <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Примеры работ">
+          <div class="section-head works-head">
+            <span class="section-index" aria-hidden="true">03</span>
+            <h2 id="works-heading" class="section-title">Примеры работ</h2>
+            <span class="section-rule" aria-hidden="true"></span>
+
+            <div class="carousel-controls">
+              <button type="button" class="carousel-btn" data-direction="previous" aria-label="Предыдущий пример работы">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"/>
+                </svg>
+              </button>
+              <button type="button" class="carousel-btn" data-direction="next" aria-label="Следующий пример работы">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="carousel-track" tabindex="0" role="group" aria-label="Лента примеров работ">
+            <article class="surface-card work-slide" role="group" aria-roledescription="slide" aria-label="1 из 4" data-marker-name="Пример 1: Сборка ПК">
+              <figure class="work-figure">
+                <img
+                  src="assets/work-1.svg?v=8"
+                  alt="Заглушка фото: сборка настольного ПК и укладка кабелей"
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                >
+              </figure>
+              <div class="work-meta">
+                <div class="work-topline">
+                  <span class="work-index">01 / 04</span>
+                  <span class="work-tag">Комплектующие ПК</span>
+                </div>
+                <h3>Сборка и кабель-менеджмент</h3>
+                <p>Подбор связки комплектующих, аккуратная укладка проводов, настройка кривых вентиляторов и проверка температур под нагрузкой.</p>
+              </div>
+            </article>
+
+            <article class="surface-card work-slide" role="group" aria-roledescription="slide" aria-label="2 из 4" data-marker-name="Пример 2: Робототехника">
+              <figure class="work-figure">
+                <img
+                  src="assets/work-2.svg?v=8"
+                  alt="Заглушка фото: робототехнический прототип с контроллером"
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                >
+              </figure>
+              <div class="work-meta">
+                <div class="work-topline">
+                  <span class="work-index">02 / 04</span>
+                  <span class="work-tag">Робототехника</span>
+                </div>
+                <h3>Макет на микроконтроллере</h3>
+                <p>Подключение датчиков и сервоприводов, написание прошивки управления и отладка питания на макетной плате.</p>
+              </div>
+            </article>
+
+            <article class="surface-card work-slide" role="group" aria-roledescription="slide" aria-label="3 из 4" data-marker-name="Пример 3: Программирование">
+              <figure class="work-figure">
+                <img
+                  src="assets/work-3.svg?v=8"
+                  alt="Заглушка фото: программный проект и интерфейс"
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                >
+              </figure>
+              <div class="work-meta">
+                <div class="work-topline">
+                  <span class="work-index">03 / 04</span>
+                  <span class="work-tag">Программирование</span>
+                </div>
+                <h3>Утилита / веб-интерфейс</h3>
+                <p>Разработка программного модуля, чистая структура проекта, версионирование в Git и публикация кода в репозитории.</p>
+              </div>
+            </article>
+
+            <article class="surface-card work-slide" role="group" aria-roledescription="slide" aria-label="4 из 4" data-marker-name="Пример 4: Диагностика">
+              <figure class="work-figure">
+                <img
+                  src="assets/work-4.svg?v=8"
+                  alt="Заглушка фото: тестирование и диагностика системы"
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                >
+              </figure>
+              <div class="work-meta">
+                <div class="work-topline">
+                  <span class="work-index">04 / 04</span>
+                  <span class="work-tag">Диагностика</span>
+                </div>
+                <h3>Стресс-тест и обслуживание</h3>
+                <p>Замена термоинтерфейсов, поиск неисправного узла и проверка стабильности системы под длительной нагрузкой.</p>
+              </div>
+            </article>
+          </div>
+
+          <p class="visually-hidden carousel-status" role="status" aria-live="polite"></p>
+          <nav class="carousel-markers" aria-label="Выбор слайда"></nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Контакты -->
+    <section id="contacts" class="section-band content-section" tabindex="-1" aria-labelledby="contacts-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index" aria-hidden="true">04</span>
+          <h2 id="contacts-heading" class="section-title">Контакты</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+        </div>
+
+        <ul class="contacts-grid">
+          <li>
+            <a class="surface-card contact-card" href="mailto:forlforlforl0@gmail.com">
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </span>
+              <span class="contact-meta">
+                <span class="contact-label">Электронная почта</span>
+                <span class="contact-value">forlforlforl0@gmail.com</span>
+              </span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+
+          <li>
+            <a class="surface-card contact-card" href="https://github.com/xFORL" target="_blank" rel="noopener noreferrer">
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                  <path d="M9 18c-4.51 2-5-2-7-2"/>
+                </svg>
+              </span>
+              <span class="contact-meta">
+                <span class="contact-label">GitHub</span>
+                <span class="contact-value">github.com/xFORL</span>
+              </span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+
+          <li>
+            <a class="surface-card contact-card" href="https://t.me/xF0RL" target="_blank" rel="noopener noreferrer">
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m22 2-7 20-4-9-9-4Z"/>
+                  <path d="M22 2 11 13"/>
+                </svg>
+              </span>
+              <span class="contact-meta">
+                <span class="contact-label">Telegram</span>
+                <span class="contact-value">@xF0RL</span>
+              </span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Байрамгулов Данил Валерьевич · 2026</p>
+    </div>
+  </footer>
+
+  <a class="back-to-top" href="#top" aria-label="Наверх к началу страницы" title="Наверх">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="19" x2="12" y2="5"/>
+      <polyline points="5 12 12 5 19 12"/>
+    </svg>
+  </a>
+</body>
+</html>
