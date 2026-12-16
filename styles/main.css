@@ -1733,7 +1733,7 @@
 
   .carousel-controls {
     position: absolute;
-    inset-inline: clamp(0.4rem, 1.2vw, 0.85rem);
+    inset-inline: clamp(0.45rem, 1.2vw, 0.75rem);
     inset-block-start: calc(1rem + (100cqi - 2rem) * 0.3125);
     transform: translateY(-50%);
     z-index: 2;
@@ -1743,33 +1743,41 @@
     pointer-events: none;
 
     @media (min-width: 56rem) {
-      inset-block-start: 50%;
+      inset-block: 0.75rem 1.25rem;
+      transform: none;
+      align-items: stretch;
     }
   }
 
   .carousel-btn {
     pointer-events: auto;
-    inline-size: 2.85rem;
-    block-size: 2.85rem;
-    border-radius: 50%;
+    inline-size: 2.5rem;
+    block-size: 4rem;
+    border-radius: 0.45rem;
     border: 1px solid rgb(180 154 255 / 36%);
     background-color: rgb(25 24 27 / 78%);
     color: var(--text-primary);
     backdrop-filter: blur(10px);
     box-shadow: 0 6px 18px rgb(0 0 0 / 38%);
-    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+
+    @media (min-width: 56rem) {
+      inline-size: 2.65rem;
+      block-size: 100%;
+      border-radius: 0.5rem;
+      box-shadow: none;
+    }
 
     &:hover:not(:disabled) {
       border-color: var(--accent-primary);
       background-color: rgb(42 36 52 / 92%);
       color: var(--accent-primary);
-      transform: scale(1.05);
     }
   }
 
   @media (min-width: 56rem) {
     .work-slide {
-      padding-inline: clamp(3.6rem, 4.8vw, 4.75rem);
+      padding-inline: clamp(4rem, 5vw, 4.85rem);
       padding-block: clamp(1.25rem, 1.8vw, 1.75rem);
     }
   }
