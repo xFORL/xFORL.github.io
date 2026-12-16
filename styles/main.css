@@ -1822,12 +1822,12 @@
 
   .code-window-pre {
     margin: 0;
-    padding: 0.8rem 0.95rem;
+    padding: 0.75rem 0.95rem;
     overflow: auto;
     overscroll-behavior-x: contain;
     font-family: "JetBrains Mono", ui-monospace, monospace;
-    font-size: clamp(0.66rem, 0.45rem + 0.34vw, 0.78rem);
-    line-height: 1.48;
+    font-size: clamp(0.62rem, 0.42rem + 0.32vw, 0.75rem);
+    line-height: 1.44;
     color: #e6e3ee;
     text-align: start;
   }
@@ -1873,6 +1873,18 @@
   .work-repo-link:hover {
     border-color: var(--accent-primary);
     background-color: #2a2434;
+  }
+
+  @media (min-width: 44rem) {
+    .contacts-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 74rem) {
+    .contacts-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 
   .contact-arrow {
