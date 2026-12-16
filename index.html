@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap">
-  <link rel="stylesheet" href="styles/main.css?v=28">
+  <link rel="stylesheet" href="styles/main.css?v=29">
   <script type="module" src="scripts/main.js?v=10"></script>
 </head>
 <body id="top">
@@ -316,12 +316,12 @@
           <div class="carousel-stage">
             <div class="carousel-controls">
               <button type="button" class="carousel-btn" data-direction="previous" aria-label="Предыдущий пример работы">
-                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="15 18 9 12 15 6"/>
                 </svg>
               </button>
               <button type="button" class="carousel-btn" data-direction="next" aria-label="Следующий пример работы">
-                <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="9 18 15 12 9 6"/>
                 </svg>
               </button>
@@ -331,10 +331,10 @@
               <article class="surface-card work-slide" role="group" aria-roledescription="slide" aria-label="1 из 5" data-marker-name="Пример 1: Сборка ПК">
                 <figure class="work-figure">
                   <img
-                    src="assets/work-1.jpg"
+                    src="assets/work-1.jpg?v=2"
                     alt="Собранный настольный ПК с видеокартой ASUS и красной подсветкой вентиляторов"
-                    width="963"
-                    height="602"
+                    width="880"
+                    height="550"
                     loading="lazy"
                   >
                 </figure>
@@ -406,23 +406,33 @@
                 </div>
               </article>
 
-              <article class="surface-card work-slide" role="group" aria-roledescription="slide" aria-label="4 из 5" data-marker-name="Пример 4: Компактная сборка ПК">
-                <figure class="work-figure">
-                  <img
-                    src="assets/work-3.jpg"
-                    alt="Компактный системный блок с подсветкой на столе рядом с мониторами"
-                    width="1280"
-                    height="800"
-                    loading="lazy"
-                  >
+              <article class="surface-card work-slide" role="group" aria-roledescription="slide" aria-label="4 из 5" data-marker-name="Пример 4: Linux и VPS">
+                <figure class="work-figure work-code-figure">
+                  <div class="code-window-bar" aria-hidden="true">
+                    <span class="code-window-path">forl@vps-node:~/infra</span>
+                    <span class="code-window-lang">Linux · VPS</span>
+                  </div>
+                  <pre class="code-window-pre"><code><span class="tok-com"># Настройка VPS, фаервола и базовых служб</span>
+<span class="tok-kw">ssh</span> forl@vps-node -p <span class="tok-num">2222</span>
+<span class="tok-kw">sudo</span> ufw allow <span class="tok-num">2222</span>,<span class="tok-num">80</span>,<span class="tok-num">443</span>/tcp &amp;&amp; <span class="tok-kw">sudo</span> ufw enable
+<span class="tok-kw">sudo</span> systemctl enable --now docker nginx
+
+<span class="tok-com"># Деплой контейнеров и настройка HTTPS</span>
+<span class="tok-kw">docker</span> compose -f compose.yml up -d --build
+<span class="tok-kw">sudo</span> certbot --nginx -d node.xforl.dev
+<span class="tok-kw">sudo</span> systemctl status evc-mcp --no-pager
+
+<span class="tok-com"># Диагностика портов и логов</span>
+<span class="tok-kw">ss</span> -tulpn | grep -E <span class="tok-str">":80|:443|:8123"</span>
+<span class="tok-kw">journalctl</span> -u evc-mcp -n <span class="tok-num">30</span> --no-pager</code></pre>
                 </figure>
                 <div class="work-meta">
                   <div class="work-topline">
                     <span class="work-index">04 / 05</span>
-                    <span class="work-tag">Сборка ПК</span>
+                    <span class="work-tag">Linux и VPS</span>
                   </div>
-                  <h3>Компактный ПК для работы и игр</h3>
-                  <p>Собрал компактный ПК в корпусе со стеклом: подобрал железо под бюджет, поставил охлаждение и проверил стабильность под нагрузкой.</p>
+                  <h3>Администрирование Linux и VPS</h3>
+                  <p>Работа с Linux на десктопе и серверах: настройка SSH и фаервола UFW, деплой в Docker, systemd-сервисы, обратный прокси на Nginx и SSL-сертификаты.</p>
                 </div>
               </article>
 
